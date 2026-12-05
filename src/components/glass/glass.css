@@ -13,7 +13,7 @@
 .studio.in-view #stage3d{opacity:0;pointer-events:none}
 .studio.in-view #stage3d .hit{pointer-events:none}
 /* vistas */
-.studio .view{position:fixed;inset:0;overflow-y:auto;overflow-x:hidden;opacity:0;visibility:hidden;transition:opacity .4s ease,visibility 0s linear .4s;padding:max(34vh,150px) 6vw 12vh 32.4vw}
+.studio .view{position:fixed;inset:0;overflow-y:auto;overflow-x:hidden;opacity:0;visibility:hidden;transition:opacity .4s ease,visibility 0s linear .4s;padding:112px 6vw 48px 32.4vw}
 .studio .view.on{opacity:1;visibility:visible;transition:opacity .4s ease .05s,visibility 0s}
 .studio .col{max-width:max(34vw,520px)}
 .studio .view.wide .col{max-width:min(56vw,860px)}
@@ -64,4 +64,4 @@
 .studio .shero{padding:clamp(28px,6vw,80px)}
 .studio .shero h1{margin:16px 0 18px;font:600 clamp(42px,7vw,96px)/.97 'Space Grotesk',sans-serif;letter-spacing:-.045em;color:#dcdce0}
 .studio .shero .eb{font:500 12px 'Space Grotesk',sans-serif;letter-spacing:.2em;color:var(--faint)}
-@media(max-width:760px){.studio .view{padding:max(30vh,190px) 22px 150px}.studio .col,.studio .view.wide .col{max-width:none}.studio .two{grid-template-columns:minmax(0,1fr)}.studio .vnav{top:auto;bottom:14px;left:16px;right:16px;justify-content:center;background:rgba(5,5,7,.85);border-radius:12px;padding:4px 12px}.studio .vlogo{top:18px}}
+@media(max-width:760px){.studio .view{padding:max(16vh,130px) 22px 150px}.studio .col,.studio .view.wide .col{max-width:none}.studio .two{grid-template-columns:minmax(0,1fr)}.studio .vnav{top:auto;bottom:14px;left:16px;right:16px;justify-content:center;background:rgba(5,5,7,.85);border-radius:12px;padding:4px 12px}.studio .vlogo{top:18px}}

@@ -68,6 +68,16 @@
   .tile p { max-height: 60px; opacity: 1; }
   .tile.t2 h3, .tile.t3 h3 { font-size: 20px; }
 }
+.deck-info { display: none; }
+/* Pantallas pequeñas: la tarjeta solo lleva la imagen y su texto va debajo (.deck-info). */
+@media (max-width: 600px) {
+  .deck-card .meta, .deck-card .pv-shade { display: none; }
+  .deck { height: calc(var(--deck-w) / 1.5 + 28px); }
+  .deck-info { display: block; text-align: center; min-height: 156px; }
+  .deck-info h3 { margin: 0; font: 600 22px/1.2 var(--font-display); }
+  .deck-info p { margin: 6px 0 0; font-size: 14px; line-height: 1.5; color: var(--color-ink-muted); }
+  .deck-info .pv-tags { justify-content: center; }
+}
 @media (max-width: 520px) {
   .bento { grid-template-columns: 1fr; }
   .t0 { grid-column: span 1; }

@@ -14,7 +14,7 @@ export interface GlassSceneOptions {
   overlay: HTMLElement;
   back: HTMLAnchorElement;
   backLabel: HTMLElement;
-  images: { mark: string; nico: string; giveme: string; babia: string };
+  images: { mark: string; giveme: string; babia: string };
   onView: (view: ViewId | null) => void;
 }
 
@@ -104,13 +104,12 @@ export class GlassScene {
     const showView = onView;
 
     const markImg = new Image(); markImg.src = images.mark;
-    const nicoImg = new Image(); nicoImg.src = images.nico;
     const shots = [images.giveme, images.babia].map(src => { const i = new Image(); i.src = src; return i; });
     while (!innerWidth || !innerHeight) { await new Promise(r => setTimeout(r, 100)); if (this.disposed) return; }
     await Promise.race([Promise.all([
       document.fonts.load('600 80px "Space Grotesk"'), document.fonts.load('500 14px "Space Grotesk"'),
       document.fonts.load('500 16px Manrope'), document.fonts.load('500 12px "JetBrains Mono"'),
-      ...[markImg, nicoImg, ...shots].map(i => i.decode().catch(() => {}))]), new Promise(r => setTimeout(r, 2500))]);
+      ...[markImg, ...shots].map(i => i.decode().catch(() => {}))]), new Promise(r => setTimeout(r, 2500))]);
     if (this.disposed) return;
 
     const coarse = matchMedia('(pointer: coarse)').matches;
@@ -167,7 +166,7 @@ export class GlassScene {
       { title: 'Cómo trabajo', desc: 'De la idea a producción en cuatro pasos.', descP: 'Cuatro pasos, de la idea a producción.', at: [.48, .1], w: .15, atP: [.06, .53], wP: .36 },
       { title: 'Proyectos', desc: 'BabIA, GiveMe, AI Nav Corp, Desktop Nav.', descP: 'BabIA, GiveMe y más.', at: [.69, .1], w: .13, atP: [.62, .5], wP: .33, art: 'shots' },
       { title: 'Hablemos', desc: 'Cuéntame qué necesitas que exista.', descP: 'Cuéntame qué necesitas.', at: [.56, .73], w: .2, atP: [.06, .79], wP: .4, art: 'live' },
-      { title: 'Sobre mí', desc: 'Quién hay detrás de reality404.', descP: 'Quién hay detrás.', at: [.835, .56], w: .14, atP: [.63, .74], wP: .32, art: 'nico' }
+      { title: 'Sobre mí', desc: 'Quién hay detrás de reality404.', descP: 'Quién hay detrás.', at: [.835, .56], w: .14, atP: [.63, .74], wP: .32 }
     ];
 
     let W = 0, H = 0, D = 0, bw = 0, bh = 0, S = 1, navH = 0, panelTop = 0, portrait = false, dpr = 1, ph = 0;
@@ -231,10 +230,6 @@ export class GlassScene {
           g.restore();
         }
         if (m.art === 'live' && !(portrait && ph < 560)) { g.fillStyle = '#4ade80'; g.beginPath(); g.arc(x0 + 5, by + df * 1.6, 4, 0, 6.3); g.fill(); g.font = `500 ${df * .9}px "JetBrains Mono"`; g.fillStyle = 'rgba(255,255,255,.6)'; g.fillText('Disponible para proyectos', x0 + 16, by + df * 1.6 + df * .32); }
-        if (m.art === 'nico' && nicoImg.naturalWidth) {
-          const sz = portrait ? Math.min(w * .42, ph * .1) : Math.min(w * .7, 130 * S * 1.3); g.save(); g.globalAlpha = on ? .95 : .6; g.beginPath(); g.roundRect(x0, by + df * 1.2, sz, sz * 1.15, 12); g.clip();
-          g.drawImage(nicoImg, x0, by + df * 1.2, sz, sz * nicoImg.naturalHeight / nicoImg.naturalWidth); g.restore();
-        }
         hits.push({ id: CELL_VIEW[i], cell: i, label: m.title, x: x0 - 8, y: y0 - 4, w: Math.max(tw + tf * 1.4, w) + 16, h: tf + df * 1.9 + dl.length * df * 1.45 + 8 });
       }
       // esquinas

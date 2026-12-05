@@ -7,7 +7,7 @@ import './projects.css';
 
 /**
  * Carrusel 3D con perspectiva: la central se agranda, reproduce su vídeo y
- * muestra "Abrir en tablet"; las laterales giran ±48° con reflejo. Port de
+ * muestra "Abrir web"; las laterales giran ±48° con reflejo. Port de
  * Diseño_claude_desing/reality404-v2/components/ProjectCoverflow/preview.html.
  */
 
@@ -180,13 +180,13 @@ export function ProjectCoverflow({ projects, onSelectProject }: ProjectVariantPr
             </div>
             {/* Indicador visual: el clic lo resuelve el contenedor (captura del puntero) y el teclado, Enter. */}
             <span className="r4-btn open" aria-hidden="true">
-              Abrir en tablet
+              Abrir web
             </span>
           </div>
         ))}
       </div>
       <p className="r4-hint" aria-live="polite">
-        {projects[center]?.title} — clic en la central o Enter para abrirla en la tablet · arrastra, rueda o ← →
+        {projects[center]?.title} — clic en la central o Enter para abrirla en una pestaña nueva · arrastra, rueda o ← →
       </p>
     </div>
   );

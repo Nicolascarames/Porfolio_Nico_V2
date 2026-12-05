@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react';
 import { useInView } from '../../hooks/useInView';
 import { prefersReducedMotion } from '../../hooks/useReducedMotion';
-import nicoImg from '../../assets/profile/nico.png?w=700&format=webp';
+import nicoImg from '../../assets/profile/nico-bn.webp';
 import logo404 from '../../assets/brand/logo-404-cuadrado.png';
 import './about.css';
 

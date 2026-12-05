@@ -51,7 +51,7 @@ function Tile({ project, index, onSelect }: TileProps) {
     <button
       type="button"
       className={`tile r4-glass ${span} ${index === 0 ? 'big' : ''}`}
-      aria-label={`Abrir ${project.title} en la tablet`}
+      aria-label={`Abrir ${project.title} en una pestaña nueva`}
       onPointerEnter={() => setPlaying(true)}
       onPointerMove={onPointerMove}
       onPointerLeave={onPointerLeave}
@@ -81,7 +81,7 @@ export function ProjectBento({ projects, onSelectProject }: ProjectVariantProps)
           <Tile key={p.id} project={p} index={i} onSelect={onSelectProject} />
         ))}
       </div>
-      <p className="r4-hint">Pasa el ratón: tilt + brillo + vídeo · clic para abrir en la tablet</p>
+      <p className="r4-hint">Pasa el ratón: tilt + brillo + vídeo · clic para abrirlo en una pestaña nueva</p>
     </div>
   );
 }

@@ -2,6 +2,8 @@ import babiaImg from '../assets/projects/babia.png?w=800&format=webp';
 import sonaiImg from '../assets/projects/sonai.png?w=800&format=webp';
 import aiNavCorpImg from '../assets/projects/ai-nav-corp.png?w=800&format=webp';
 import desktopNavImg from '../assets/projects/desktop-nav.png?w=800&format=webp';
+import cryptotaxImg from '../assets/projects/cryptotax.png?w=800&format=webp';
+import givemeImg from '../assets/projects/giveme.webp';
 
 export interface Project {
   /** Identificador estable (clave de React, data-id en las variantes). */
@@ -24,6 +26,8 @@ export interface Project {
   /** Proyectos que no pueden abrirse dentro de la Tablet (bloquean iframes,
    * exigen login o no tienen web): el click los abre en pestaña nueva. */
   externalUrl?: string;
+  /** Web pública del proyecto: en la portada (#proyectos) el click la abre en pestaña nueva. */
+  liveUrl?: string;
 }
 
 export const projects: Project[] = [
@@ -34,6 +38,7 @@ export const projects: Project[] = [
     tags: ['React', 'Supabase', 'Telegram'],
     img: babiaImg,
     desktopNavId: 'babia',
+    liveUrl: 'https://babia-nav.vercel.app/',
   },
   {
     id: 'sonai',
@@ -42,6 +47,7 @@ export const projects: Project[] = [
     tags: ['Landing', 'Voz IA'],
     img: sonaiImg,
     desktopNavId: 'sonai',
+    liveUrl: 'https://sonai-gilt.vercel.app/',
   },
   {
     id: 'ai-nav-corp',
@@ -50,6 +56,7 @@ export const projects: Project[] = [
     tags: ['Phaser', 'IA'],
     img: aiNavCorpImg,
     desktopNavId: 'ai-nav-corp',
+    liveUrl: 'https://ai-nav-corp.vercel.app/',
   },
   {
     id: 'desktop-nav',
@@ -57,19 +64,23 @@ export const projects: Project[] = [
     desc: 'Simula un escritorio en la web, con IA y flujos de trabajo integrados.',
     tags: ['React', 'Workflows'],
     img: desktopNavImg,
+    liveUrl: 'https://desktop.reality404.app/',
   },
   {
     id: 'criptofiscal',
-    title: 'CriptoFiscal',
+    title: 'CryptoTax',
     desc: 'App de registro de operaciones cripto e informes fiscales para España: FIFO por activo, conversión a EUR con tipo de cambio histórico, informe de IRPF exportable a PDF.',
     tags: ['Fiscalidad', 'PDF'],
+    img: cryptotaxImg,
     desktopNavId: 'criptofiscal',
+    liveUrl: 'https://cryptotax.reality404.app/',
   },
   {
     id: 'giveme',
     title: 'GiveMe',
     desc: 'Tarjetas de fidelización digitales para negocios: sellos por NFC o QR, Apple Wallet y Google Wallet, sin que el cliente instale nada.',
     tags: ['Fidelización', 'Wallet'],
+    img: givemeImg,
     externalUrl: 'https://givemewallet.com',
   },
   {

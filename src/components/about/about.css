@@ -19,7 +19,12 @@
 .ab-top img { height: 26px; mix-blend-mode: screen; }
 .ab-id { font: 500 10px var(--font-mono); color: var(--color-ink-faint); letter-spacing: .08em; }
 .ab-photo { flex: 1; min-height: 0; border-radius: 12px; overflow: hidden; background: var(--color-surface-raised); position: relative; }
-.ab-photo img { width: 100%; height: 100%; object-fit: cover; object-position: top; filter: grayscale(.25) contrast(1.05); pointer-events: none; }
+/* Foto entera (plano más abierto): el hueco es apaisado y la foto vertical, así que se rellena
+   a los lados con el gris de su fondo y se difuminan sus bordes para que no se vea la junta. */
+.ab-photo { background: linear-gradient(180deg, #555 0%, #646464 40%, #5e5e5e 100%); }
+.ab-photo img { width: 100%; height: 100%; object-fit: contain; object-position: center bottom; filter: contrast(1.05); pointer-events: none;
+  -webkit-mask-image: linear-gradient(90deg, transparent calc(50% - 62px), #000 calc(50% - 44px), #000 calc(50% + 44px), transparent calc(50% + 62px));
+  mask-image: linear-gradient(90deg, transparent calc(50% - 62px), #000 calc(50% - 44px), #000 calc(50% + 44px), transparent calc(50% + 62px)); }
 .ab-name { font: 700 28px/1 var(--font-display); letter-spacing: -.03em; margin-top: 12px; }
 .ab-role { font-size: 12px; color: var(--color-ink-muted); margin-top: 4px; }
 .ab-live { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; color: var(--color-ink-muted); margin-top: 8px; }

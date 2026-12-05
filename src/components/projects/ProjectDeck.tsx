@@ -124,7 +124,7 @@ export function ProjectDeck({ projects, onSelectProject }: ProjectVariantProps) 
               role="button"
               tabIndex={pos === 0 ? 0 : -1}
               aria-hidden={pos !== 0}
-              aria-label={`Abrir ${p.title} en la tablet`}
+              aria-label={`Abrir ${p.title} en una pestaña nueva`}
               onPointerDown={pos === 0 ? onPointerDown : undefined}
               onPointerMove={onPointerMove}
               onPointerUp={() => onPointerUp(false)}
@@ -147,6 +147,18 @@ export function ProjectDeck({ projects, onSelectProject }: ProjectVariantProps) 
           );
         })}
       </div>
+      {/* En pantallas pequeñas el texto de la tarjeta de arriba va aquí debajo (dentro no se lee). */}
+      <div className="deck-info" aria-live="polite">
+        <h3>{projects[top].title}</h3>
+        <p>{projects[top].desc}</p>
+        <div className="pv-tags">
+          {projects[top].tags.map((t) => (
+            <span key={t} className="pv-tag">
+              {t}
+            </span>
+          ))}
+        </div>
+      </div>
       <div className="deck-nav">
         <button type="button" className="r4-btn-ghost r4-icon-btn" aria-label="Proyecto anterior" onClick={() => cycle(-1)}>
           ←
@@ -167,7 +179,7 @@ export function ProjectDeck({ projects, onSelectProject }: ProjectVariantProps) 
           →
         </button>
       </div>
-      <p className="r4-hint">Arrastra o lanza la tarjeta · ← → con teclado · clic / Enter para abrir en la tablet</p>
+      <p className="r4-hint">Arrastra o lanza la tarjeta · ← → con teclado · clic / Enter para abrirlo en una pestaña nueva</p>
     </div>
   );
 }

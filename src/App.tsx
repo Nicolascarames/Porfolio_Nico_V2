@@ -14,6 +14,7 @@ import { ServerPanel } from './auth-kit/components/ServerPanel';
 import { PrivateLayout } from './auth-kit/components/PrivateLayout';
 import { SectionsProvider } from './context/SectionsContext';
 import { Nav } from './components/Nav';
+import { BackShard } from './components/BackShard';
 
 const StudioHome = lazy(() => import('./pages/StudioHome'));
 const HomePage = lazy(() => import('./pages/HomePage').then((m) => ({ default: m.HomePage })));
@@ -81,7 +82,7 @@ export function App() {
   return (
     <KitProvider config={authKitConfig} client={supabaseClient}>
       <SectionsProvider>
-      {pathname !== '/' && <Nav />}
+      {pathname === '/sobre-mi' ? <BackShard /> : pathname !== '/' && <Nav />}
       <Suspense fallback={null}>
       <Routes>
         <Route path="/" element={<StudioHome />} />

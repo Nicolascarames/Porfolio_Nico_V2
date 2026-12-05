@@ -3,7 +3,6 @@ import { Link, useNavigate } from 'react-router-dom';
 import type { ViewId } from '../components/glass/GlassScene';
 import '../components/glass/glass.css';
 import mark from '../assets/glass/mark.png';
-import nico from '../assets/glass/nico.webp';
 import giveme from '../assets/glass/giveme.webp';
 import babia from '../assets/glass/babia.webp';
 import { StaticHome } from '../components/glass/StaticHome';
@@ -91,7 +90,7 @@ export function StudioHome() {
         overlay: overlayRef.current!,
         back: backRef.current!,
         backLabel: backLabelRef.current!,
-        images: { mark, nico, giveme, babia },
+        images: { mark, giveme, babia },
         onView: setView,
       });
       scene = s;

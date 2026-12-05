@@ -1,9 +1,8 @@
-import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../auth-kit/hooks/useAuth';
 
+/** Menú de las páginas privadas (/login, /profile, /admin…). En / y /sobre-mi no se muestra. */
 export function Nav() {
-  const { pathname } = useLocation();
-  const isHome = pathname === '/sobre-mi';
   const navigate = useNavigate();
   const { user, loading, signOut } = useAuth();
 
@@ -18,28 +17,6 @@ export function Nav() {
         Nico
       </Link>
       <div className="flex flex-wrap items-center gap-4 sm:gap-7">
-        {isHome && (
-          <>
-            <Link
-              to={{ pathname: '/', hash: '#proyectos' }}
-              className="text-sm font-semibold text-neutral-300 hover:text-white"
-            >
-              Proyectos
-            </Link>
-            <Link
-              to={{ pathname: '/', hash: '#contacto' }}
-              className="text-sm font-semibold text-neutral-300 hover:text-white"
-            >
-              Hablemos
-            </Link>
-            <Link
-              to={{ pathname: '/', hash: '#presupuesto' }}
-              className="nav-cta rounded-full bg-accent px-[18px] py-[9px] font-display text-sm font-semibold transition hover:bg-white hover:-translate-y-px"
-            >
-              Pide presupuesto
-            </Link>
-          </>
-        )}
         {!loading && user && (
           <button
             type="button"
