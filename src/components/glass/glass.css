@@ -64,4 +64,5 @@
 .studio .shero{padding:clamp(28px,6vw,80px)}
 .studio .shero h1{margin:16px 0 18px;font:600 clamp(42px,7vw,96px)/.97 'Space Grotesk',sans-serif;letter-spacing:-.045em;color:#dcdce0}
 .studio .shero .eb{font:500 12px 'Space Grotesk',sans-serif;letter-spacing:.2em;color:var(--faint)}
-@media(max-width:760px){.studio .view{padding:max(16vh,130px) 22px 150px}.studio .col,.studio .view.wide .col{max-width:none}.studio .two{grid-template-columns:minmax(0,1fr)}.studio .vnav{top:auto;bottom:14px;left:16px;right:16px;justify-content:center;background:rgba(5,5,7,.85);border-radius:12px;padding:4px 12px}.studio .vlogo{top:18px}}
+/* Móvil: sin menú de secciones abajo (se vuelve con la astilla); la vista ya no necesita hueco inferior. */
+@media(max-width:760px){.studio .view{padding:max(16vh,130px) 22px 40px}.studio .col,.studio .view.wide .col{max-width:none}.studio .two{grid-template-columns:minmax(0,1fr)}.studio .vnav,.studio.in-view .vnav{display:none}.studio .vlogo{top:18px}}
