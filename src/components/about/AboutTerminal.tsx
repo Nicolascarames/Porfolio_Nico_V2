@@ -2,9 +2,11 @@ import { useCallback, useEffect, useRef, useState, type KeyboardEvent, type Reac
 import { projects } from '../../data/projects';
 import { tech } from '../../data/tech';
 import { prefersReducedMotion } from '../../hooks/useReducedMotion';
-import { scrollToId } from '../../lib/scroll';
 import { createTerminalAi, terminalAiAvailable } from '../../lib/terminalAi';
 import type { ChatLlmBridge } from '../../lib/chat-llm-bridge/chat-client';
+import { useNavigate } from 'react-router-dom';
+import { useAuth } from '../../auth-kit/hooks/useAuth';
+import { isPrivateIntent } from '../../lib/privateIntent';
 import logo404 from '../../assets/brand/logo-404-cuadrado.png';
 import './about.css';
 
@@ -93,6 +95,8 @@ let nextId = 0;
 const mk = (node: ReactNode, cls?: string): Line => ({ id: nextId++, node, cls });
 
 export function AboutTerminal() {
+  const navigate = useNavigate();
+  const { user } = useAuth();
   const outRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const [lines, setLines] = useState<Line[]>(() => [mk(ART, 'art'), mk('\u00a0')]);
@@ -172,12 +176,18 @@ export function AboutTerminal() {
             </>,
           ),
         );
+      if (isPrivateIntent(cmd)) {
+        print(mk('abriendo zona privada…'));
+        window.setTimeout(() => navigate(user ? '/profile' : '/login'), 400);
+        return;
+      }
       const key = cmd.toLowerCase();
       if (key === 'clear') {
         setLines([]);
         return;
       }
-      if (key === 'contacto') scrollToId('contacto');
+      // El formulario vive ahora en la vista #presupuesto del cristal.
+      if (key === 'contacto') window.location.hash = 'presupuesto';
       const known = CMDS[key];
       if (!known) {
         askAi(cmd);
@@ -185,7 +195,7 @@ export function AboutTerminal() {
       }
       print(...known().map((n) => mk(n)));
     },
-    [print, askAi],
+    [print, askAi, navigate, user],
   );
 
   const onKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {

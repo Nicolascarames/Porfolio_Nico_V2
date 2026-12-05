@@ -17,8 +17,6 @@ const ROWS: Row[] = [
   { key: "projects", label: "Proyectos" },
   { key: "tech", label: "Tecnologías", visitorSelector: true },
   { key: "about", label: "Sobre mí" },
-  { key: "aboutTerminal", label: "Terminal IA en Sobre mí" },
-  { key: "contact", label: "Contacto", visitorSelector: true },
   { key: "device", label: "Dispositivo" },
 ];
 
@@ -189,7 +187,7 @@ export function SectionsEditor() {
         <R4Button type="button" variant="ghost" onClick={() => setDraft(DEFAULT_SECTIONS)} disabled={saving}>
           Restaurar valores por defecto
         </R4Button>
-        <a href="/" target="_blank" rel="noopener" className="text-sm text-ink-muted hover:text-ink">
+        <a href="/sobre-mi" target="_blank" rel="noopener" className="text-sm text-ink-muted hover:text-ink">
           Ver web ↗
         </a>
       </div>

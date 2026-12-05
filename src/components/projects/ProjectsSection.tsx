@@ -17,13 +17,18 @@ interface ProjectsSectionProps {
   onSelectProject: ProjectVariantProps['onSelectProject'];
 }
 
-/** Sección de proyectos: cabecera común + la variante de config/sections.ts. */
-export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
+/** Solo el carrusel: la variante de config/sections.ts, sin cabecera ni envoltorio de sección. */
+export function ProjectsCarousel({ onSelectProject }: ProjectsSectionProps) {
   const sections = useSections();
   // En móvil el Coverflow (tarjetas de 380 px girando en 3D) cae a la baraja, más táctil.
   const isMobile = useMediaQuery('(max-width: 820px)');
   const choice = isMobile && sections.projects === 'coverflow' ? 'deck' : sections.projects;
   const Variant = VARIANTS[choice];
+  return <Variant projects={projects} onSelectProject={onSelectProject} />;
+}
+
+/** Sección de proyectos: cabecera común + el carrusel. */
+export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
   return (
     <section id="proyectos" className="border-t border-white/5 py-16 sm:py-[90px]">
       <div className="mb-8 px-5 sm:px-[60px]">
@@ -31,7 +36,7 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
         <h2 className="r4-title mt-2.5 text-[clamp(28px,4vw,46px)]">Cosas que he construido</h2>
       </div>
       <div className="mx-auto max-w-[1200px] px-5 sm:px-[60px]">
-        <Variant projects={projects} onSelectProject={onSelectProject} />
+        <ProjectsCarousel onSelectProject={onSelectProject} />
       </div>
     </section>
   );

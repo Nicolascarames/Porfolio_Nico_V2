@@ -1,3 +1,4 @@
+import { flushSync } from 'react-dom';
 import { useCallback, useEffect, useRef, useState, type RefObject } from 'react';
 import { prefersReducedMotion } from './useReducedMotion';
 
@@ -58,6 +59,16 @@ export interface DeviceFullscreenApi {
   collapse: () => void;
   /** Botón "Salir" de la HUD: recibe el foco al terminar de ampliar. */
   exitRef: RefObject<HTMLButtonElement>;
+  /** Solo modo floating: el dispositivo es visible (ampliado o animando la vuelta). */
+  shown: boolean;
+}
+
+export interface DeviceFullscreenOptions {
+  /**
+   * Sin tablet inline: el dispositivo está oculto hasta expand() y, al cerrar,
+   * vuela de vuelta a la caja de entrada (con fundido) y se oculta de nuevo.
+   */
+  floating?: boolean;
 }
 
 export function useDeviceFullscreen(
@@ -65,8 +76,13 @@ export function useDeviceFullscreen(
   slotRef: RefObject<HTMLElement>,
   aspect: number,
   fill = false,
+  { floating = false }: DeviceFullscreenOptions = {},
 ): DeviceFullscreenApi {
   const [isFull, setIsFull] = useState(false);
+  const [shown, setShown] = useState(false);
+  const floatingRef = useRef(floating);
+  floatingRef.current = floating;
+  const returnBox = useRef<Box | null>(null);
   const full = useRef(false);
   const busy = useRef(false);
   const prevFocus = useRef<HTMLElement | null>(null);
@@ -89,12 +105,18 @@ export function useDeviceFullscreen(
     busy.current = true;
     full.current = true;
     setIsFull(true);
+    if (floatingRef.current) {
+      setShown(true);
+      returnBox.current = entry?.box ?? null;
+    }
     prevFocus.current = document.activeElement as HTMLElement | null;
 
-    const from = measure(dev);
+    const from = floatingRef.current ? null : measure(dev);
     // Reserva el hueco para que la página no salte mientras está ampliado.
-    slot.style.width = `${from.width}px`;
-    slot.style.height = `${from.height}px`;
+    if (from) {
+      slot.style.width = `${from.width}px`;
+      slot.style.height = `${from.height}px`;
+    }
     lockScroll(true);
     const to = fitViewport(aspectRef.current, fillRef.current);
     Object.assign(dev.style, { position: 'fixed', zIndex: '1000', margin: '0' }, toStyle(to));
@@ -104,11 +126,13 @@ export function useDeviceFullscreen(
       exitRef.current?.focus({ preventScroll: true });
     };
     if (prefersReducedMotion()) return finish();
-    if (!entry) {
+    if (!entry && !from) {
+      dev.animate([{ opacity: 0 }, { opacity: 1 }], { duration: DURATION, easing: EASE }).onfinish = finish;
+    } else if (!entry && from) {
       dev.animate([toStyle(from), toStyle(to)], { duration: DURATION, easing: EASE }).onfinish = finish;
     } else {
       // Escala uniforme (sin deformar) desde el centro de la tarjeta.
-      const b = entry.box;
+      const b = entry!.box;
       const s = Math.min(b.width / to.width, b.height / to.height);
       const dx = b.left + b.width / 2 - (to.left + to.width / 2);
       const dy = b.top + b.height / 2 - (to.top + to.height / 2);
@@ -130,6 +154,39 @@ export function useDeviceFullscreen(
     busy.current = true;
     setIsFull(false);
     lockScroll(false);
+
+    if (floatingRef.current) {
+      const hide = () => {
+        flushSync(() => setShown(false));
+        dev.style.cssText = '';
+        full.current = false;
+        busy.current = false;
+        returnBox.current = null;
+        const prev = prevFocus.current;
+        if (prev && prev !== document.body && prev !== exitRef.current && document.contains(prev)) {
+          prev.focus({ preventScroll: true });
+        }
+      };
+      if (prefersReducedMotion()) return hide();
+      const fs = measure(dev);
+      const b = returnBox.current;
+      const frames: Keyframe[] = [{ opacity: 1, transform: 'none' }];
+      if (b) {
+        const s = Math.min(b.width / fs.width, b.height / fs.height);
+        const dx = b.left + b.width / 2 - (fs.left + fs.width / 2);
+        const dy = b.top + b.height / 2 - (fs.top + fs.height / 2);
+        frames.push({ opacity: 0, transform: `translate(${dx}px, ${dy}px) scale(${s})` });
+      } else {
+        frames.push({ opacity: 0, transform: 'none' });
+      }
+      const anim = dev.animate(frames, { duration: DURATION * 0.85, easing: EASE, fill: 'forwards' });
+      anim.onfinish = () => {
+        dev.style.opacity = '0';
+        anim.cancel();
+        hide();
+      };
+      return;
+    }
 
     // Si la página se movió por debajo (p. ej. scrollToId o el puente de
     // rueda del iframe), recoloca el hueco a la vista antes de volver:
@@ -198,5 +255,5 @@ export function useDeviceFullscreen(
   // Si el componente se desmonta ampliado, no dejar la página bloqueada.
   useEffect(() => () => lockScroll(false), []);
 
-  return { isFull, expand, collapse, exitRef };
+  return { isFull, expand, collapse, exitRef, shown };
 }

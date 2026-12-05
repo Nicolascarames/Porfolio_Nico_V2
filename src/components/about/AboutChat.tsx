@@ -3,6 +3,9 @@ import { prefersReducedMotion } from '../../hooks/useReducedMotion';
 import { sendContact } from '../../hooks/useContactSubmit';
 import { createTerminalAi, terminalAiAvailable } from '../../lib/terminalAi';
 import type { ChatLlmBridge } from '../../lib/chat-llm-bridge/chat-client';
+import { useNavigate } from 'react-router-dom';
+import { useAuth } from '../../auth-kit/hooks/useAuth';
+import { isPrivateIntent } from '../../lib/privateIntent';
 import nicoImg from '../../assets/profile/nico.png?w=200&format=webp';
 import '../contact/contact.css';
 import './about.css';
@@ -23,6 +26,8 @@ let nextId = 0;
 const mk = (who: Msg['who'], text: string, error?: boolean): Msg => ({ id: nextId++, who, text, error });
 
 export function AboutChat() {
+  const navigate = useNavigate();
+  const { user } = useAuth();
   const logRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const [msgs, setMsgs] = useState<Msg[]>([]);
@@ -90,6 +95,11 @@ export function AboutChat() {
     if (!text || busyRef.current) return;
     setValue('');
     push(mk('me', text));
+    if (isPrivateIntent(text)) {
+      push(mk('bot', 'Abriendo la zona privada…'));
+      window.setTimeout(() => navigate(user ? '/profile' : '/login'), 400);
+      return;
+    }
     if (!terminalAiAvailable) {
       push(mk('bot', ERR_AI, true));
       return;

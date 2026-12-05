@@ -26,6 +26,8 @@ interface DeviceShowcaseProps {
   openProjectId?: string | null;
   /** Título que muestra la barra de pantalla completa. */
   title?: string;
+  /** Sin tablet inline: oculto hasta abrir un proyecto; vuela desde/hacia la tarjeta. */
+  floating?: boolean;
 }
 
 export interface DeviceShowcaseHandle {
@@ -34,7 +36,7 @@ export interface DeviceShowcaseHandle {
 }
 
 export const DeviceShowcase = forwardRef<DeviceShowcaseHandle, DeviceShowcaseProps>(function DeviceShowcase(
-  { openProjectId, title = 'reality404' },
+  { openProjectId, title = 'reality404', floating = false },
   ref,
 ) {
   const MOCK = useSections().device === 'mock';
@@ -51,7 +53,8 @@ export const DeviceShowcase = forwardRef<DeviceShowcaseHandle, DeviceShowcasePro
     : isMobile
       ? PHONE_ASPECT
       : TABLET_ASPECT;
-  const { isFull, expand, collapse, exitRef } = useDeviceFullscreen(deviceRef, slotRef, aspect, MOCK);
+  const { isFull, expand, collapse, exitRef, shown } = useDeviceFullscreen(deviceRef, slotRef, aspect, MOCK, { floating });
+  const hidden = floating && !shown;
   useImperativeHandle(ref, () => ({ expand, collapse }), [expand, collapse]);
 
   // Ancho tope en vh para que la altura (que device-frame deriva del ancho vía
@@ -66,10 +69,14 @@ export const DeviceShowcase = forwardRef<DeviceShowcaseHandle, DeviceShowcasePro
       : 'min(85vw, 1800px, calc(100vh * 1195 / 960))';
 
   return (
-    <section className="flex flex-col items-center py-12 sm:py-20 min-[938px]:py-6">
+    <section className={floating ? 'contents' : 'flex flex-col items-center py-12 sm:py-20 min-[938px]:py-6'}>
       <div style={{ width: maxWidth }}>
         {/* Hueco que conserva el tamaño mientras el dispositivo está ampliado. */}
-        <div ref={slotRef}>
+        <div
+          ref={slotRef}
+          style={hidden ? { position: 'fixed', width: 0, height: 0, overflow: 'hidden' } : undefined}
+          {...(hidden ? ({ inert: '' } as object) : {})}
+        >
           <div
             id="tablet-frame"
             ref={deviceRef}
@@ -100,6 +107,7 @@ export const DeviceShowcase = forwardRef<DeviceShowcaseHandle, DeviceShowcasePro
             )}
           </div>
         </div>
+        {!floating && (
         <div className="mt-6 flex flex-wrap justify-end gap-3">
           <button type="button" onClick={() => expand()} className="r4-btn-ghost">
             <span aria-hidden="true">⛶</span> Pantalla completa
@@ -119,6 +127,7 @@ export const DeviceShowcase = forwardRef<DeviceShowcaseHandle, DeviceShowcasePro
             Ayuda
           </button>
         </div>
+        )}
       </div>
 
       {/* Velo + barra de vidrio de la pantalla completa (siempre montados para
@@ -151,7 +160,7 @@ export const DeviceShowcase = forwardRef<DeviceShowcaseHandle, DeviceShowcasePro
         </button>
       </div>
 
-      {helpOpen && <HelpModal onClose={() => setHelpOpen(false)} />}
+      {!floating && helpOpen && <HelpModal onClose={() => setHelpOpen(false)} />}
     </section>
   );
 });

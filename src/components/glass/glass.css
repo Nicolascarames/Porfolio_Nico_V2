@@ -1,0 +1,67 @@
+/* Home "vidrio roto" (reality404). Todo va bajo .studio para no filtrarse a otras rutas.
+   Portado de Diseño_claude_desing_cristal/template.html. */
+.studio{--bg:#050507;--ink:#f4f3ee;--muted:rgba(255,255,255,.62);--faint:rgba(255,255,255,.42);--frost:#dfe1ec;--live:#4ade80;color-scheme:dark;position:fixed;inset:0;overflow:hidden;overscroll-behavior:none;background:#050507;color:#f4f3ee;font:16px/1.6 Manrope,system-ui,sans-serif}
+.studio *{box-sizing:border-box;min-width:0}
+/* el a{} global de index.html va fuera de capas: se neutraliza (también en hover) */
+.studio a,.studio a:hover{color:inherit}
+.studio #gl{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.studio #stage3d{position:fixed;inset:0;perspective-origin:50% 50%;pointer-events:none;transition:opacity .25s}
+.studio #overlay{position:absolute;transform-origin:50% 50%;pointer-events:none}
+.studio .hit{position:absolute;display:block;font-size:12px;overflow:hidden;white-space:nowrap;pointer-events:auto;border-radius:8px;text-decoration:none;outline:none}
+.studio a.hit,.studio a.hit:hover{color:transparent}
+.studio .hit:focus-visible{box-shadow:0 0 0 2px var(--frost)}
+.studio.in-view #stage3d{opacity:0;pointer-events:none}
+.studio.in-view #stage3d .hit{pointer-events:none}
+/* vistas */
+.studio .view{position:fixed;inset:0;overflow-y:auto;overflow-x:hidden;opacity:0;visibility:hidden;transition:opacity .4s ease,visibility 0s linear .4s;padding:max(34vh,150px) 6vw 12vh 32.4vw}
+.studio .view.on{opacity:1;visibility:visible;transition:opacity .4s ease .05s,visibility 0s}
+.studio .col{max-width:max(34vw,520px)}
+.studio .view.wide .col{max-width:min(56vw,860px)}
+.studio .view h2{margin:0 0 1.4em;font:650 clamp(22px,1.7vw,32px)/1.15 'Space Grotesk',sans-serif;letter-spacing:-.022em;color:#fff;text-wrap:balance}
+.studio .view p.t{margin:0 0 1.05em;font-size:clamp(14px,.95vw,17px);line-height:1.72;color:var(--muted)}
+.studio .view p.t b{color:#fff;font-weight:600}
+.studio .vnav{position:fixed;top:28px;right:max(5.5vw,16px);display:flex;flex-wrap:wrap;gap:4px 18px;z-index:5;opacity:0;visibility:hidden;transition:opacity .3s}
+.studio.in-view .vnav{opacity:1;visibility:visible}
+.studio .vnav a{font:500 14px Manrope,sans-serif;color:var(--faint);text-decoration:none;padding:8px 0}
+.studio .vnav a:hover,.studio .vnav a.cur{color:#fff}
+.studio .vlogo{position:fixed;top:24px;left:max(5.5vw,16px);z-index:5;opacity:0;visibility:hidden;transition:opacity .3s;display:flex;align-items:center;gap:10px;font:600 16px 'Space Grotesk',sans-serif;text-decoration:none}
+.studio.in-view .vlogo{opacity:1;visibility:visible}
+.studio .vlogo img{height:20px}
+.studio #back{position:fixed;z-index:6;display:block;text-decoration:none;opacity:0;cursor:pointer}
+.studio #back span{position:absolute;transform:translate(-50%,-50%) rotate(-6deg);white-space:nowrap;font:500 clamp(13px,.8vw,15px) 'Space Grotesk',sans-serif;color:#fff;transition:color .2s}
+.studio #back:hover span,.studio #back:focus-visible span{color:var(--frost);text-shadow:0 0 12px rgba(223,225,236,.8)}
+.studio #back:focus-visible{outline:none}
+.studio:not(.in-view) #back{pointer-events:none}
+/* proyectos */
+/* contacto */
+.studio .gform{display:grid;gap:14px;margin-top:6px}
+.studio .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.studio .gform label{display:grid;gap:7px;font:600 13px Manrope,sans-serif;color:#b2b5c5}
+.studio .gform input,.studio .gform textarea{font:16px Manrope,sans-serif;color:#fff;background:#111114;border:1px solid rgba(255,255,255,.14);border-radius:10px;padding:13px 14px;box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+.studio .gform input:focus,.studio .gform textarea:focus{outline:2px solid var(--frost);outline-offset:1px}
+.studio .picks{display:flex;flex-wrap:wrap;gap:8px}
+.studio .pick{font:600 13px 'Space Grotesk',sans-serif;color:#fff;background:#141417;border:1px solid rgba(255,255,255,.16);border-radius:7px;padding:10px 14px;cursor:pointer;min-height:44px}
+.studio .pick[aria-pressed=true]{background:var(--frost);color:#0a0a0a}
+.studio .send{justify-self:start;font:600 15px 'Space Grotesk',sans-serif;background:#e4e5ec;color:#0a0a0a;border:0;border-radius:7px;padding:0 22px;min-height:46px;cursor:pointer;transition:background .2s}
+.studio a.send,.studio a.send:hover{color:#0a0a0a}
+.studio .send:hover{background:var(--live)}
+.studio .send:disabled{opacity:.6;cursor:default}
+.studio #cform-note{font:500 13px 'JetBrains Mono',monospace;color:var(--faint);min-height:1.2em}
+.studio .meta{margin-top:26px;font:500 13px/1.9 'JetBrains Mono',monospace;color:var(--faint)}
+.studio .meta i{font-style:normal;color:var(--live)}
+/* versión estática (sin WebGL o con movimiento reducido) */
+.studio #static-home{display:none}
+.studio.static{overflow:auto}
+.studio.static #gl,.studio.static #stage3d,.studio.static #back{display:none}
+.studio.static #static-home{display:block;padding:16px max(5.5vw,16px) 40px;min-height:100%}
+.studio.static.in-view #static-home{display:none}
+.studio.static .view{position:relative;inset:auto;display:none;opacity:1;visibility:visible;padding:110px max(6vw,16px) 60px}
+.studio.static .view.on{display:block}
+.studio .slab{background:linear-gradient(160deg,#1b1b20,#111114);border:1px solid rgba(255,255,255,.12);border-radius:20px;box-shadow:inset 0 1px 0 rgba(255,255,255,.2)}
+.studio .snav{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;padding:16px 22px;margin-bottom:14px}
+.studio .snav a{text-decoration:none;color:var(--muted);font-weight:500}
+.studio .snav a:first-child{color:#fff;font:600 17px 'Space Grotesk',sans-serif;display:flex;gap:10px;align-items:center;margin-right:auto}
+.studio .shero{padding:clamp(28px,6vw,80px)}
+.studio .shero h1{margin:16px 0 18px;font:600 clamp(42px,7vw,96px)/.97 'Space Grotesk',sans-serif;letter-spacing:-.045em;color:#dcdce0}
+.studio .shero .eb{font:500 12px 'Space Grotesk',sans-serif;letter-spacing:.2em;color:var(--faint)}
+@media(max-width:760px){.studio .view{padding:max(30vh,190px) 22px 150px}.studio .col,.studio .view.wide .col{max-width:none}.studio .two{grid-template-columns:minmax(0,1fr)}.studio .vnav{top:auto;bottom:14px;left:16px;right:16px;justify-content:center;background:rgba(5,5,7,.85);border-radius:12px;padding:4px 12px}.studio .vlogo{top:18px}}

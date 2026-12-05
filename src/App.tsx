@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from 'react';
+import { lazy, Suspense, useEffect, useState, type ReactNode } from 'react';
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { authKitConfig } from './auth-kit/config/kit.config';
 import { createAuthKitClient } from './auth-kit/lib/supabaseClient';
@@ -12,9 +12,18 @@ import { SectionsEditor } from './auth-kit/components/SectionsEditor';
 import { AiConfigEditor } from './auth-kit/components/AiConfigEditor';
 import { ServerPanel } from './auth-kit/components/ServerPanel';
 import { PrivateLayout } from './auth-kit/components/PrivateLayout';
-import { HomePage } from './pages/HomePage';
 import { SectionsProvider } from './context/SectionsContext';
 import { Nav } from './components/Nav';
+
+const StudioHome = lazy(() => import('./pages/StudioHome'));
+const HomePage = lazy(() => import('./pages/HomePage').then((m) => ({ default: m.HomePage })));
+
+function AboutPage() {
+  useEffect(() => {
+    document.title = 'Nico — Developer, design and workflows with AI';
+  }, []);
+  return <HomePage />;
+}
 
 const supabaseClient = createAuthKitClient(authKitConfig.supabase);
 
@@ -68,12 +77,15 @@ function OwnerRoute({ children, wide = false }: { children: ReactNode; wide?: bo
 }
 
 export function App() {
+  const { pathname } = useLocation();
   return (
     <KitProvider config={authKitConfig} client={supabaseClient}>
       <SectionsProvider>
-      <Nav />
+      {pathname !== '/' && <Nav />}
+      <Suspense fallback={null}>
       <Routes>
-        <Route path="/" element={<HomePage />} />
+        <Route path="/" element={<StudioHome />} />
+        <Route path="/sobre-mi" element={<AboutPage />} />
         <Route path="/login" element={<LoginRoute />} />
         <Route path="/profile" element={<OwnerRoute><ProfilePage /></OwnerRoute>} />
         <Route path="/admin" element={<OwnerRoute><AdminPanel /></OwnerRoute>} />
@@ -81,6 +93,7 @@ export function App() {
         <Route path="/admin/ai" element={<OwnerRoute><AiConfigEditor /></OwnerRoute>} />
         <Route path="/admin/panel" element={<OwnerRoute wide><ServerPanel /></OwnerRoute>} />
       </Routes>
+      </Suspense>
       </SectionsProvider>
     </KitProvider>
   );
