@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>reality404 — Software a medida</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&family=Manrope:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: estudio de software, sobrio y técnico; la marca es vidrio ahumado y cromo frío.
+   IDEA: la web es una losa de vidrio roto; cada sección se revela haciéndola añicos.
+   PICTURE: fragmentos gruesos de vidrio con el texto impreso encima, en WebGL (three.js).
+   COLOUR and TYPE: negro #050507, vidrio #17171b, plata #dfe1ec, verde de estado #4ade80; Space Grotesk + Manrope.
+   LAYOUT: una pantalla; menú = fragmento superior; vistas sobre negro con columna a 32 % del ancho. */
+:root{color-scheme:dark;--bg:#050507;--ink:#f4f3ee;--muted:rgba(255,255,255,.62);--faint:rgba(255,255,255,.42);--frost:#dfe1ec;--live:#4ade80}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;overscroll-behavior:none;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow:hidden}
+a{color:inherit}
+#gl{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#stage3d{position:fixed;inset:0;perspective-origin:50% 50%;pointer-events:none;transition:opacity .25s}
+#overlay{position:absolute;transform-origin:50% 50%;pointer-events:none}
+.hit{position:absolute;display:block;color:transparent;font-size:12px;overflow:hidden;white-space:nowrap;pointer-events:auto;border-radius:8px;text-decoration:none;outline:none}
+.hit:focus-visible{box-shadow:0 0 0 2px var(--frost)}
+html.in-view #stage3d{opacity:0;pointer-events:none}
+html.in-view #stage3d .hit{pointer-events:none}
+/* vistas */
+.view{position:fixed;inset:0;overflow-y:auto;opacity:0;visibility:hidden;transition:opacity .4s ease,visibility 0s linear .4s;padding:max(34vh,150px) 6vw 12vh 32.4vw}
+.view.on{opacity:1;visibility:visible;transition:opacity .4s ease .05s,visibility 0s}
+.col{max-width:max(34vw,520px)}
+.view.wide .col{max-width:min(56vw,860px)}
+.view h2{margin:0 0 1.4em;font:650 clamp(22px,1.7vw,32px)/1.15 'Space Grotesk',sans-serif;letter-spacing:-.022em;color:#fff;text-wrap:balance}
+.view p.t{margin:0 0 1.05em;font-size:clamp(14px,.95vw,17px);line-height:1.72;color:var(--muted)}
+.view p.t b{color:#fff;font-weight:600}
+.vnav{position:fixed;top:28px;right:max(5.5vw,16px);display:flex;flex-wrap:wrap;gap:4px 18px;z-index:5;opacity:0;visibility:hidden;transition:opacity .3s}
+html.in-view .vnav{opacity:1;visibility:visible}
+.vnav a{font:500 14px Manrope,sans-serif;color:var(--faint);text-decoration:none;padding:8px 0}
+.vnav a:hover,.vnav a.cur{color:#fff}
+.vlogo{position:fixed;top:24px;left:max(5.5vw,16px);z-index:5;opacity:0;visibility:hidden;transition:opacity .3s;display:flex;align-items:center;gap:10px;font:600 16px 'Space Grotesk',sans-serif;text-decoration:none}
+html.in-view .vlogo{opacity:1;visibility:visible}
+.vlogo img{height:20px}
+#back{position:fixed;z-index:6;display:block;text-decoration:none;opacity:0;cursor:pointer}
+#back span{position:absolute;transform:translate(-50%,-50%) rotate(-6deg);white-space:nowrap;font:500 clamp(13px,.8vw,15px) 'Space Grotesk',sans-serif;color:#fff;transition:color .2s}
+#back:hover span,#back:focus-visible span{color:var(--frost);text-shadow:0 0 12px rgba(223,225,236,.8)}
+#back:focus-visible{outline:none}
+html:not(.in-view) #back{pointer-events:none}
+/* proyectos */
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.card{display:block;text-decoration:none;border-radius:16px;padding:8px;background:linear-gradient(160deg,#1c1c21,#121215);border:1px solid rgba(255,255,255,.1);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 24px 50px -24px #000;transition:transform .3s cubic-bezier(.22,1,.36,1),border-color .2s}
+.card:hover{transform:translateY(-4px);border-color:rgba(255,255,255,.28)}
+.card img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;object-position:top;border-radius:10px}
+.card b{display:block;margin:12px 6px 2px;font:600 16px 'Space Grotesk',sans-serif;color:#fff}
+.card span{display:block;margin:0 6px 6px;font-size:13px;color:var(--muted)}
+/* contacto */
+form{display:grid;gap:14px;margin-top:6px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+label{display:grid;gap:7px;font:600 13px Manrope,sans-serif;color:#b2b5c5}
+input,textarea{font:16px Manrope,sans-serif;color:#fff;background:#111114;border:1px solid rgba(255,255,255,.14);border-radius:10px;padding:13px 14px;box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+input:focus,textarea:focus{outline:2px solid var(--frost);outline-offset:1px}
+.picks{display:flex;flex-wrap:wrap;gap:8px}
+.pick{font:600 13px 'Space Grotesk',sans-serif;color:#fff;background:#141417;border:1px solid rgba(255,255,255,.16);border-radius:7px;padding:10px 14px;cursor:pointer;min-height:44px}
+.pick[aria-pressed=true]{background:var(--frost);color:#0a0a0a}
+.send{justify-self:start;font:600 15px 'Space Grotesk',sans-serif;background:#e4e5ec;color:#0a0a0a;border:0;border-radius:7px;padding:0 22px;min-height:46px;cursor:pointer;transition:background .2s}
+.send:hover{background:var(--live)}
+#cform-note{font:500 13px 'JetBrains Mono',monospace;color:var(--faint);min-height:1.2em}
+.meta{margin-top:26px;font:500 13px/1.9 'JetBrains Mono',monospace;color:var(--faint)}
+.meta i{font-style:normal;color:var(--live)}
+/* versión estática (sin WebGL o con movimiento reducido) */
+#static-home{display:none}
+html.static,html.static body{overflow:auto}
+html.static #gl,html.static #stage3d,html.static #back{display:none}
+html.static #static-home{display:block;padding:16px max(5.5vw,16px) 40px;min-height:100%}
+html.static.in-view #static-home{display:none}
+html.static .view{position:relative;inset:auto;display:none;opacity:1;visibility:visible;padding:110px max(6vw,16px) 60px}
+html.static .view.on{display:block}
+.slab{background:linear-gradient(160deg,#1b1b20,#111114);border:1px solid rgba(255,255,255,.12);border-radius:20px;box-shadow:inset 0 1px 0 rgba(255,255,255,.2)}
+.snav{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;padding:16px 22px;margin-bottom:14px}
+.snav a{text-decoration:none;color:var(--muted);font-weight:500}
+.snav a:first-child{color:#fff;font:600 17px 'Space Grotesk',sans-serif;display:flex;gap:10px;align-items:center;margin-right:auto}
+.shero{padding:clamp(28px,6vw,80px)}
+.shero h1{margin:16px 0 18px;font:600 clamp(42px,7vw,96px)/.97 'Space Grotesk',sans-serif;letter-spacing:-.045em;color:#dcdce0}
+.shero .eb{font:500 12px 'Space Grotesk',sans-serif;letter-spacing:.2em;color:var(--faint)}
+@media(max-width:760px){.view{padding:max(30vh,190px) 22px 80px}.col,.view.wide .col{max-width:none}.grid,.two{grid-template-columns:minmax(0,1fr)}.vnav{top:auto;bottom:14px;left:16px;right:16px;justify-content:center;background:rgba(5,5,7,.85);border-radius:12px;padding:4px 12px}.vlogo{top:18px}}
+</style>
+</head>
+<body>
+<img id="mark-src" alt="" hidden src="data:image/png;base64,__MARK__"><img id="nico-src" alt="" hidden src="data:image/webp;base64,__NICO__">
+<canvas id="gl" aria-hidden="true"></canvas>
+<div id="stage3d"><nav id="overlay" aria-label="reality404"></nav></div>
+
+<a class="vlogo" href="#"><img src="data:image/png;base64,__MARK__" alt="">reality404</a>
+<nav class="vnav" aria-label="Secciones"><a href="#servicios">Servicios</a><a href="#proceso">Cómo trabajo</a><a href="#proyectos">Proyectos</a><a href="#sobre-mi">Sobre mí</a><a href="#contacto">Contacto</a></nav>
+<a id="back" href="#" aria-label="Volver"><span>← Volver</span></a>
+
+<main>
+<section id="static-home" aria-label="Inicio">
+  <nav class="slab snav"><a href="#"><img src="data:image/png;base64,__MARK__" alt="" style="height:20px">reality404</a><a href="#servicios">Servicios</a><a href="#proceso">Cómo trabajo</a><a href="#proyectos">Proyectos</a><a href="#sobre-mi">Sobre mí</a><a href="#contacto">Hablemos</a></nav>
+  <div class="slab shero">
+    <div class="eb">SOFTWARE A MEDIDA · A CORUÑA</div>
+    <h1>Tu empresa,<br>sin errores 404.</h1>
+    <p class="t" style="max-width:560px;color:var(--muted);font-size:18px">Automatizaciones, apps a medida, NFC y QR e IA para que lo que tu empresa necesita exista y funcione.</p>
+    <p style="display:flex;gap:18px;flex-wrap:wrap;align-items:center;margin-top:28px"><a class="send" href="#contacto" style="display:inline-flex;align-items:center;text-decoration:none">Cuéntame tu proyecto</a><a href="#servicios">Ver servicios →</a></p>
+  </div>
+</section>
+
+<section class="view" id="v-servicios" aria-hidden="true"><div class="col">
+  <h2>Lo que puedo construir, en seis frentes.</h2>
+  <p class="t"><b>Automatizaciones</b> — para cualquier finalidad que necesite tu empresa: flujos que trabajan solos entre tus herramientas, informes, avisos y ese proceso repetitivo que hoy alguien hace a mano.</p>
+  <p class="t"><b>Utilidades de programación</b> — scripts, conectores, APIs y herramientas internas que resuelven el problema concreto de tu equipo sin cambiar todo lo que ya usáis.</p>
+  <p class="t"><b>Aplicaciones personalizadas</b> — apps web y móvil hechas a la medida de tu negocio: paneles, gestión, reservas o portales de cliente, desde la idea hasta que tu gente las usa.</p>
+  <p class="t"><b>Sistemas NFC y QR</b> — tarjetas, llaveros, etiquetas y pegatinas conectadas a tu sistema: fidelización, control de accesos, inventario o cartas digitales.</p>
+  <p class="t"><b>IA en tus herramientas</b> — implanto inteligencia artificial en tus aplicaciones y herramientas internas: asistentes, lectura y clasificación de documentos, respuestas automáticas.</p>
+  <p class="t"><b>Páginas web</b> — webs rápidas, cuidadas y fáciles de mantener, pensadas para que te encuentren y te escriban.</p>
+</div></section>
+
+<section class="view" id="v-proceso" aria-hidden="true"><div class="col">
+  <h2>De la idea a producción, en cuatro pasos.</h2>
+  <p class="t"><b>Te escucho</b> — entiendo el problema real, cómo trabajáis hoy y qué herramientas ya tenéis.</p>
+  <p class="t"><b>Propuesta clara</b> — qué voy a hacer, en qué plazo y cuánto cuesta. Sin letra pequeña.</p>
+  <p class="t"><b>Desarrollo + QA</b> — construyo por entregas que puedes probar, y cada una pasa control de calidad.</p>
+  <p class="t"><b>Lanzamiento y soporte</b> — lo ponemos en marcha juntos y sigo a mano para ajustes y mejoras.</p>
+</div></section>
+
+<section class="view wide" id="v-proyectos" aria-hidden="true"><div class="col">
+  <h2>Hecho en reality404.</h2>
+  <div class="grid">
+    <a class="card" href="https://reality404.app/sobre-mi"><img id="shot-babia" alt="Captura de BabIA" src="data:image/webp;base64,__BABIA__"><b>BabIA</b><span>App a medida · Integración con Telegram</span></a>
+    <a class="card" href="https://reality404.app/sobre-mi"><img id="shot-giveme" alt="Captura de GiveMe" src="data:image/webp;base64,__GIVEME__"><b>GiveMe</b><span>NFC y QR · Tarjetas de sellos en el wallet</span></a>
+    <a class="card" href="https://reality404.app/sobre-mi"><img alt="Captura de AI Nav Corp" src="data:image/webp;base64,__AINAV__"><b>AI Nav Corp</b><span>IA aplicada · Juego y portfolio jugable</span></a>
+    <a class="card" href="https://reality404.app/sobre-mi"><img alt="Captura de Desktop Nav" src="data:image/webp;base64,__DESK__"><b>Desktop Nav</b><span>Workflows · Escritorio web con IA</span></a>
+  </div>
+</div></section>
+
+<section class="view wide" id="v-contacto" aria-hidden="true"><div class="col">
+  <h2>¿Qué necesitas que exista?</h2>
+  <p class="t" style="margin-top:-.6em">Cuéntame tu idea o el proceso que te quita tiempo y te respondo con una primera propuesta.</p>
+  <form id="cform">
+    <div class="two"><label>Nombre<input name="name" autocomplete="name" placeholder="Tu nombre" required></label><label>Email<input name="email" type="email" autocomplete="email" placeholder="tucorreo@empresa.com" required></label></div>
+    <div><div style="font:600 13px Manrope,sans-serif;color:#b2b5c5;margin-bottom:8px">¿Qué te interesa?</div>
+      <div class="picks"><button type="button" class="pick" aria-pressed="false">Automatización</button><button type="button" class="pick" aria-pressed="false">Utilidad</button><button type="button" class="pick" aria-pressed="false">App a medida</button><button type="button" class="pick" aria-pressed="false">NFC / QR</button><button type="button" class="pick" aria-pressed="false">IA</button><button type="button" class="pick" aria-pressed="false">Web</button></div></div>
+    <label>Mensaje<textarea name="message" rows="4" placeholder="Cuéntame qué quieres construir o automatizar…" required></textarea></label>
+    <button class="send" type="submit">Enviar mensaje</button>
+    <div id="cform-note" role="status"></div>
+  </form>
+  <div class="meta"><i>●</i> Disponible para proyectos<br>A Coruña · trabajo en remoto</div>
+</div></section>
+<section class="view" id="v-sobre-mi" aria-hidden="true"><div class="col">
+  <h2>Quién hay detrás de reality404.</h2>
+  <div style="display:flex;gap:22px;align-items:flex-start;flex-wrap:wrap">
+    <img src="data:image/webp;base64,__NICO__" alt="Foto de Nico" style="width:140px;aspect-ratio:4/5;object-fit:cover;object-position:top;border-radius:14px;border:1px solid rgba(255,255,255,.14)">
+    <div style="flex:1 1 260px">
+      <p class="t">Soy <b>Nico</b>, developer con foco en calidad. Trabajo el ciclo completo: código, QA y lanzamiento, y uso la IA para acelerar sin perder control ni criterio.</p>
+      <p class="t">Mi trayectoria, proyectos, tecnologías y todo lo demás está en mi página personal.</p>
+      <a class="send" href="https://reality404.app/sobre-mi" style="display:inline-flex;align-items:center;text-decoration:none;margin-top:8px">Ver mi página completa →</a>
+    </div>
+  </div>
+</div></section>
+</main>
+<script>__BUNDLE__</script>
+</body>
+</html>
