@@ -3,6 +3,7 @@ import { ProjectMedia } from '../ui/ProjectMedia';
 import { useInView } from '../../hooks/useInView';
 import { prefersReducedMotion } from '../../hooks/useReducedMotion';
 import type { ProjectVariantProps } from './types';
+import { ProjectText, hasMedia } from './ProjectText';
 import './projects.css';
 
 /**
@@ -170,14 +171,17 @@ export function ProjectCoverflow({ projects, onSelectProject }: ProjectVariantPr
           <div
             key={p.id}
             ref={(el) => (cardRefs.current[i] = el)}
-            className={`cf-card r4-glass ${i === center ? 'is-center' : ''}`}
+            className={`cf-card r4-glass ${i === center ? 'is-center' : ''} ${hasMedia(p) ? '' : 'no-img'}`}
           >
             <ProjectMedia project={p} playing={i === center} />
-            <div className="pv-shade" />
-            <div className="meta">
-              <h3>{p.title}</h3>
-              <p>{p.desc}</p>
-            </div>
+            {!hasMedia(p) && (
+              <>
+                <div className="pv-shade" />
+                <div className="meta">
+                  <ProjectText project={p} />
+                </div>
+              </>
+            )}
             {/* Indicador visual: el clic lo resuelve el contenedor (captura del puntero) y el teclado, Enter. */}
             <span className="r4-btn open" aria-hidden="true">
               Abrir web
@@ -185,9 +189,11 @@ export function ProjectCoverflow({ projects, onSelectProject }: ProjectVariantPr
           </div>
         ))}
       </div>
-      <p className="r4-hint" aria-live="polite">
-        {projects[center]?.title} — clic en la central o Enter para abrirla en una pestaña nueva · arrastra, rueda o ← →
-      </p>
+      {/* Con captura, el texto va debajo del carrusel; sin ella ya va dentro de la tarjeta (no se repite). */}
+      <div className="cf-info" aria-live="polite">
+        {projects[center] && hasMedia(projects[center]) && <ProjectText project={projects[center]} />}
+      </div>
+      <p className="r4-hint">Clic en la central o Enter para abrirla en una pestaña nueva · arrastra, rueda o ← →</p>
     </div>
   );
 }

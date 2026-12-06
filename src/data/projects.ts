@@ -31,6 +31,24 @@ export interface Project {
 }
 
 export const projects: Project[] = [
+  // Orden del carrusel: GiveMe, CryptoTax, BabIA, Desktop Nav y luego el resto.
+  {
+    id: 'giveme',
+    title: 'GiveMe',
+    desc: 'Tarjetas de fidelización digitales para negocios: sellos por NFC o QR, Apple Wallet y Google Wallet, sin que el cliente instale nada.',
+    tags: ['Fidelización', 'Wallet'],
+    img: givemeImg,
+    externalUrl: 'https://givemewallet.com',
+  },
+  {
+    id: 'criptofiscal',
+    title: 'CryptoTax',
+    desc: 'App de registro de operaciones cripto e informes fiscales para España: FIFO por activo, conversión a EUR con tipo de cambio histórico, informe de IRPF exportable a PDF.',
+    tags: ['Fiscalidad', 'PDF'],
+    img: cryptotaxImg,
+    desktopNavId: 'criptofiscal',
+    liveUrl: 'https://cryptotax.reality404.app/',
+  },
   {
     id: 'babia',
     title: 'BabIA',
@@ -39,6 +57,14 @@ export const projects: Project[] = [
     img: babiaImg,
     desktopNavId: 'babia',
     liveUrl: 'https://babia-nav.vercel.app/',
+  },
+  {
+    id: 'desktop-nav',
+    title: 'Desktop Nav',
+    desc: 'Simula un escritorio en la web, con IA y flujos de trabajo integrados.',
+    tags: ['React', 'Workflows'],
+    img: desktopNavImg,
+    liveUrl: 'https://desktop.reality404.app/',
   },
   {
     id: 'sonai',
@@ -57,31 +83,6 @@ export const projects: Project[] = [
     img: aiNavCorpImg,
     desktopNavId: 'ai-nav-corp',
     liveUrl: 'https://ai-nav-corp.vercel.app/',
-  },
-  {
-    id: 'desktop-nav',
-    title: 'Desktop Nav',
-    desc: 'Simula un escritorio en la web, con IA y flujos de trabajo integrados.',
-    tags: ['React', 'Workflows'],
-    img: desktopNavImg,
-    liveUrl: 'https://desktop.reality404.app/',
-  },
-  {
-    id: 'criptofiscal',
-    title: 'CryptoTax',
-    desc: 'App de registro de operaciones cripto e informes fiscales para España: FIFO por activo, conversión a EUR con tipo de cambio histórico, informe de IRPF exportable a PDF.',
-    tags: ['Fiscalidad', 'PDF'],
-    img: cryptotaxImg,
-    desktopNavId: 'criptofiscal',
-    liveUrl: 'https://cryptotax.reality404.app/',
-  },
-  {
-    id: 'giveme',
-    title: 'GiveMe',
-    desc: 'Tarjetas de fidelización digitales para negocios: sellos por NFC o QR, Apple Wallet y Google Wallet, sin que el cliente instale nada.',
-    tags: ['Fidelización', 'Wallet'],
-    img: givemeImg,
-    externalUrl: 'https://givemewallet.com',
   },
   {
     id: 'gastos-hogar',

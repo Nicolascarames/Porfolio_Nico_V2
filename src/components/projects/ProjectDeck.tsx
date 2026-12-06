@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent } from 'react';
 import { ProjectMedia } from '../ui/ProjectMedia';
 import type { ProjectVariantProps } from './types';
+import { ProjectText, hasMedia } from './ProjectText';
 import './projects.css';
 
 /**
@@ -119,7 +120,7 @@ export function ProjectDeck({ projects, onSelectProject }: ProjectVariantProps) 
             <div
               key={p.id}
               ref={(el) => (cardRefs.current[i] = el)}
-              className="deck-card r4-glass"
+              className={`deck-card r4-glass ${hasMedia(p) ? '' : 'no-img'}`}
               style={fanStyle(pos)}
               role="button"
               tabIndex={pos === 0 ? 0 : -1}
@@ -147,17 +148,9 @@ export function ProjectDeck({ projects, onSelectProject }: ProjectVariantProps) 
           );
         })}
       </div>
-      {/* En pantallas pequeñas el texto de la tarjeta de arriba va aquí debajo (dentro no se lee). */}
+      {/* En pantallas pequeñas el texto de la tarjeta de arriba va aquí debajo, salvo si no tiene captura (va dentro). */}
       <div className="deck-info" aria-live="polite">
-        <h3>{projects[top].title}</h3>
-        <p>{projects[top].desc}</p>
-        <div className="pv-tags">
-          {projects[top].tags.map((t) => (
-            <span key={t} className="pv-tag">
-              {t}
-            </span>
-          ))}
-        </div>
+        {hasMedia(projects[top]) && <ProjectText project={projects[top]} />}
       </div>
       <div className="deck-nav">
         <button type="button" className="r4-btn-ghost r4-icon-btn" aria-label="Proyecto anterior" onClick={() => cycle(-1)}>

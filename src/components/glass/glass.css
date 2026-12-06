@@ -66,3 +66,5 @@
 .studio .shero .eb{font:500 12px 'Space Grotesk',sans-serif;letter-spacing:.2em;color:var(--faint)}
 /* Móvil: sin menú de secciones abajo (se vuelve con la astilla); la vista ya no necesita hueco inferior. */
 @media(max-width:760px){.studio .view{padding:max(16vh,130px) 22px 40px}.studio .col,.studio .view.wide .col{max-width:none}.studio .two{grid-template-columns:minmax(0,1fr)}.studio .vnav,.studio.in-view .vnav{display:none}.studio .vlogo{top:18px}}
+/* Proyectos: en pantallas bajas el carrusel se encoge para que quepan el texto de debajo y no haya scroll. */
+.studio .cf{--cf-w:max(300px,min(clamp(260px,45vw,600px),78vw,calc((100vh - 480px) * 1.5)))}

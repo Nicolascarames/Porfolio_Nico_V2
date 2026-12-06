@@ -54,8 +54,9 @@
 /* Medio de proyecto: <video> si hay vídeo; si no, captura con barrido lento */
 .r4-media { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; }
 .r4-media-img { transform-origin: 50% 0; transition: transform 1.2s var(--ease-liquid); }
-.r4-playing .r4-media-img { animation: r4-pan 9s var(--ease-liquid) infinite alternate; }
-@keyframes r4-pan { 0% { transform: scale(1.04) translateY(0); } 100% { transform: scale(1.12) translateY(-6%); } }
+/* Acerca y vuelve a alejar una sola vez: al terminar la captura queda a su tamaño original. */
+.r4-playing .r4-media-img { animation: r4-pan 10s ease-in-out 1 both; }
+@keyframes r4-pan { 0%, 100% { transform: scale(1) translateY(0); } 50% { transform: scale(1.12) translateY(-6%); } }
 .r4-live { position: absolute; top: 14px; left: 14px; display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: var(--radius-pill);
   font: 600 11px/1 var(--font-display); letter-spacing: .08em; text-transform: uppercase; color: var(--color-ink);
   background: rgba(0,0,0,.45); border: 1px solid var(--color-glass-edge); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); opacity: 0; transition: opacity var(--duration-fast); }
