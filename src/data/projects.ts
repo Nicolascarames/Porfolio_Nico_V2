@@ -4,6 +4,7 @@ import aiNavCorpImg from '../assets/projects/ai-nav-corp.png?w=800&format=webp';
 import desktopNavImg from '../assets/projects/desktop-nav.png?w=800&format=webp';
 import cryptotaxImg from '../assets/projects/cryptotax.png?w=800&format=webp';
 import givemeImg from '../assets/projects/giveme.webp';
+import tag404Img from '../assets/projects/tag404.png?w=800&format=webp';
 
 export interface Project {
   /** Identificador estable (clave de React, data-id en las variantes). */
@@ -31,7 +32,7 @@ export interface Project {
 }
 
 export const projects: Project[] = [
-  // Orden del carrusel: GiveMe, CryptoTax, BabIA, Desktop Nav y luego el resto.
+  // Orden del carrusel: GiveMe, tag404, CryptoTax, BabIA, Desktop Nav y luego el resto.
   {
     id: 'giveme',
     title: 'GiveMe',
@@ -39,6 +40,14 @@ export const projects: Project[] = [
     tags: ['Fidelización', 'Wallet'],
     img: givemeImg,
     externalUrl: 'https://givemewallet.com',
+  },
+  {
+    id: 'tag404',
+    title: 'tag404',
+    desc: 'Llaveros, tarjetas y pegatinas NFC que abren una ficha configurable al acercar el móvil: placa para mascotas, etiqueta para objetos o tarjeta de visita. Sin apps.',
+    tags: ['NFC', 'React', 'Supabase'],
+    img: tag404Img,
+    externalUrl: 'https://tag404.reality404.app/',
   },
   {
     id: 'criptofiscal',
