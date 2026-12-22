@@ -10,7 +10,6 @@ import { ProfilePage } from './auth-kit/components/ProfilePage';
 import { AdminPanel } from './auth-kit/components/AdminPanel';
 import { SectionsEditor } from './auth-kit/components/SectionsEditor';
 import { AiConfigEditor } from './auth-kit/components/AiConfigEditor';
-import { ServerPanel } from './auth-kit/components/ServerPanel';
 import { PrivateLayout } from './auth-kit/components/PrivateLayout';
 import { SectionsProvider } from './context/SectionsContext';
 import { Nav } from './components/Nav';
@@ -59,9 +58,9 @@ function LoginRoute() {
   return <AuthCard notice={denied ? 'Acceso restringido.' : undefined} />;
 }
 
-// Gate for every private route (profile, admin, panel). RoleGate/RLS stay as
+// Gate for every private route (profile, admin). RoleGate/RLS stay as
 // the inner layers; this one also signs non-admin sessions out.
-function OwnerRoute({ children, wide = false }: { children: ReactNode; wide?: boolean }) {
+function OwnerRoute({ children }: { children: ReactNode }) {
   const { user, loading, signOut } = useAuth();
   const { isOwner, loading: profileLoading } = useIsOwner();
   const reject = !!user && !loading && !profileLoading && !isOwner;
@@ -74,7 +73,7 @@ function OwnerRoute({ children, wide = false }: { children: ReactNode; wide?: bo
   if (!user) return <Navigate to="/login" replace />;
   if (profileLoading) return null;
   if (!isOwner) return <Navigate to="/login" replace state={{ denied: true }} />;
-  return <PrivateLayout wide={wide}>{children}</PrivateLayout>;
+  return <PrivateLayout>{children}</PrivateLayout>;
 }
 
 export function App() {
@@ -92,7 +91,6 @@ export function App() {
         <Route path="/admin" element={<OwnerRoute><AdminPanel /></OwnerRoute>} />
         <Route path="/admin/sections" element={<OwnerRoute><SectionsEditor /></OwnerRoute>} />
         <Route path="/admin/ai" element={<OwnerRoute><AiConfigEditor /></OwnerRoute>} />
-        <Route path="/admin/panel" element={<OwnerRoute wide><ServerPanel /></OwnerRoute>} />
       </Routes>
       </Suspense>
       </SectionsProvider>
