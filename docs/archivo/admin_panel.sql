@@ -1,3 +1,4 @@
+-- RETIRADO (2026-12-22): tabla borrada en Supabase; /admin/panel lo sustituye Hub404. Solo como referencia.
 -- =====================================================================
 --  Panel privado del servidor (pestaña /admin/panel).
 --
